@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-container": "#4b2c64",
+                        "on-surface-variant": "#4b444e",
+                        "surface-container": "#f3ecf1",
+                        "primary-fixed": "#f2daff",
+                        "secondary-fixed-dim": "#d3c0dd",
+                        "surface-container-highest": "#e8e0e6",
+                        "primary": "#34154d",
+                        "tertiary-container": "#b5ad67",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f9f1f7",
+                        "on-secondary-fixed-variant": "#4f4159",
+                        "surface-tint": "#71518b",
+                        "on-tertiary-fixed": "#1f1c00",
+                        "on-background": "#1d1b1f",
+                        "inverse-surface": "#332f34",
+                        "primary-fixed-dim": "#deb8fa",
+                        "surface-container-high": "#ede6ec",
+                        "secondary": "#685972",
+                        "on-primary-fixed": "#2a0a43",
+                        "inverse-primary": "#deb8fa",
+                        "secondary-container": "#edd9f7",
+                        "tertiary-fixed": "#eee599",
+                        "on-secondary-fixed": "#23172c",
+                        "outline": "#7c747f",
+                        "on-tertiary-container": "#464004",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#cdc3cf",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#593972",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1d1b1f",
+                        "tertiary-fixed-dim": "#d1c980",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dfd8de",
+                        "tertiary": "#666022",
+                        "surface-variant": "#e8e0e6",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#fff7fd",
+                        "secondary-fixed": "#f0dcfa",
+                        "on-primary-container": "#ba96d6",
+                        "background": "#fff7fd",
+                        "surface": "#fff7fd",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f6eff4",
+                        "on-tertiary-fixed-variant": "#4d480b",
+                        "on-secondary-container": "#6c5d76"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background selection:bg-primary-fixed selection:text-primary overflow-x-hidden">
+
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_20px_40px_rgba(75,44,100,0.05)]">
+
+<div class="flex justify-between items-center px-4 md:px-6 lg:px-8 py-4 md:py-5 lg:py-6 max-w-[1920px] mx-auto">
+  
+<!-- Brand -->
+<div class="flex items-center gap-2 md:gap-4">
+
+<div class="flex flex-col items-center">
+<svg fill="none" height="40" viewBox="0 0 100 120" width="40">
+<path d="M50 5L10 45V115H90V45L50 5ZM80 105H20V50L50 20L80 50V105Z" fill="#3D2B56"></path>
+<path d="M35 105V65L50 50L65 65V105" fill="none" stroke="#3D2B56" stroke-width="5"></path>
+</svg>
+
+<div class="flex flex-col items-center -mt-1">
+<span class="text-[10px] md:text-[12px] font-extrabold tracking-[0.2em] text-[#3D2B56] leading-none">LAND</span>
+<span class="text-[5px] md:text-[6px] font-bold tracking-[0.1em] text-[#3D2B56] leading-tight">INTERIORS</span>
+</div>
+
+</div>
+</div>
+
+<!-- Center Nav -->
+<div class="hidden md:flex items-center gap-6 lg:gap-8 absolute left-1/2 transform -translate-x-1/2">
+  <a class="text-[#4b2c64] font-semibold">About</a>
+  <a class="text-gray-600 font-medium">Projects</a>
+  <a class="text-gray-600 font-medium">Studio</a>
+  <a class="text-gray-600 font-medium">Blog</a>
+  <a class="text-gray-600 font-medium">Contact</a>
+</div>
+
+<!-- Right -->
+<div class="flex items-center gap-4 md:gap-6 lg:gap-8 text-[#4b2c64] text-sm font-semibold">
+
+<a class="hidden lg:block hover:opacity-80">Join as Design Expert</a>
+<a class="hidden lg:block hover:opacity-80">Partner with LAND Interiors</a>
+
+<!-- Mobile Icons -->
+<span class="material-symbols-outlined md:hidden">menu</span>
+<span class="material-symbols-outlined hidden md:block lg:hidden">account_circle</span>
+
+</div>
+
+</div>
+</nav>
+
+<!-- Content wrapper -->
+<main class="pt-20 md:pt-24 min-h-screen flex flex-col justify-center">
+<!-- Hero Section -->
+<section class="flex flex-col lg:flex-row items-center justify-between px-6 lg:px-16 py-12 lg:py-20 bg-white">
+
+  <!-- IMAGE -->
+  <div class="w-full lg:w-1/2">
+    <img 
+      src="./images/hero-img.jpg"
+      class="w-full h-auto"
+    />
+  </div>
+
+  <!-- TEXT -->
+  <div class="w-full lg:w-1/2 lg:pl-16 mt-8 lg:mt-0 text-center lg:text-left">
+    
+    <h1 class="text-2xl md:text-3xl font-medium text-gray-800 mb-3">
+      Get personalised home interiors
+    </h1>
+
+    <h2 class="text-3xl md:text-4xl font-bold text-[#4b2c64] mb-8">
+      in just 50 days
+    </h2>
+
+    <button class="bg-[#4b2c64] text-white px-6 md:px-8 py-3 md:py-4 text-sm font-semibold">
+      SPEAK WITH A ONLINE CONSULTANT
+    </button>
+
+  </div>
+
+</section>
+
+<section class="text-center py-12 md:py-16 lg:py-20 bg-gray-50 px-6">
+
+  <h2 class="text-lg md:text-xl font-semibold mb-10 md:mb-12">
+    Why LAND Interiors
+  </h2>
+
+  <div class="flex flex-col md:flex-row justify-center items-center gap-10 md:gap-20 lg:gap-32">
+
+    <div>
+      <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4">
+        <img src="./images/why-1.jpg" class="w-full h-auto" alt="">
+      </div>
+      <p class="text-sm">50 days or <br> we pay you rent</p>
+    </div>
+
+    <div>
+      <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4">
+        <img src="./images/why-2.jpg" class="w-full h-auto" alt="">
+      </div>
+      <p class="text-sm">1500+ happy <br> customers</p>
+    </div>
+
+    <div>
+      <div class="w-12 h-12 flex items-center justify-center mx-auto mb-4">
+        <img src="./images/why-3.jpg" class="w-full h-auto" alt="">
+      </div>
+      <p class="text-sm">300+ design <br> expertise</p>
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&amp;family=Plus_Jakarta_Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#f1f1f1",
+                    "primary-container": "#1e1f83",
+                    "surface-tint": "#4f54b4",
+                    "on-primary-fixed-variant": "#373a9b",
+                    "surface-container-low": "#f3f3f3",
+                    "outline-variant": "#c6c5d4",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#00363c",
+                    "on-tertiary-fixed-variant": "#004f56",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e2e2e2",
+                    "secondary-container": "#d195ff",
+                    "on-secondary-fixed-variant": "#632a8e",
+                    "surface-container-highest": "#e2e2e2",
+                    "secondary-fixed": "#f2daff",
+                    "on-surface-variant": "#454652",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface": "#f9f9f9",
+                    "inverse-primary": "#c0c1ff",
+                    "on-primary": "#ffffff",
+                    "tertiary-fixed": "#92f1fe",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "surface-dim": "#dadada",
+                    "primary-fixed": "#e1e0ff",
+                    "secondary-fixed-dim": "#e1b6ff",
+                    "on-secondary-fixed": "#2e004d",
+                    "on-primary-container": "#8a8ef3",
+                    "on-primary-fixed": "#04006d",
+                    "on-surface": "#1a1c1c",
+                    "outline": "#767683",
+                    "secondary": "#7c44a8",
+                    "inverse-surface": "#2f3131",
+                    "surface-container": "#eeeeee",
+                    "primary": "#04006b",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#001f23",
+                    "on-tertiary-container": "#40a5b2",
+                    "on-error": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#1a1c1c",
+                    "surface-container-high": "#e8e8e8",
+                    "on-secondary-container": "#5d2388",
+                    "tertiary-fixed-dim": "#75d5e2",
+                    "background": "#f9f9f9",
+                    "on-tertiary-fixed": "#001f23",
+                    "surface-bright": "#f9f9f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-overlay {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface overflow-x-hidden">
+
+<!-- Main Content Canvas -->
+<main class="relative min-h-screen pt-20 md:pt-16 pb-16 md:pb-24 flex flex-col items-center md:items-start justify-center">
+
+<!-- Background Image -->
+<div class="absolute inset-0 z-0 h-full w-full overflow-hidden">
+<img 
+  src="https://lh3.googleusercontent.com/aida/ADBb0ugky_h3JCuacpNeJsvVaJauJEvYl7_BxiN_53x5mYmef3_5y972zqBA6OsKWPLO8d9mICYQuMkVCqKCnYYDvNKNaeqRU_JV8XYd1qDz9euw8ts8zZHM2SZL6RZOTRsKvyOVNp_gE5GID0lG9qS0f-YjfwKXLvuct4sOKvQZk9A5mFDskpmKJ3WP-5AhOdCbXxDtGJMtA7S4ChtvYgFHj43b1oqJVCBsqwoLCxDNBB-o0vKS1kleCCrrituW17zKoKq89sUKqUvM"
+  class="w-full h-full object-cover"
+/>
+</div>
+
+<!-- Content Overlay -->
+<div class="relative z-10 w-full max-w-md md:max-w-2xl px-4 sm:px-6 md:ml-12 py-10 md:py-20 flex items-center justify-center md:justify-start">
+
+<div class="glass-overlay rounded-xl p-6 sm:p-8 md:p-12 shadow-[0_8px_32px_rgba(0,0,0,0.06)] border border-white/20 flex flex-col items-center text-center">
+
+<!-- Headline -->
+<h1 class="font-headline font-extrabold text-2xl sm:text-3xl md:text-5xl text-primary leading-[1.2] mb-8 md:mb-12">
+Make your dream interior in <br/> 3 easy steps
+</h1>
+
+<!-- Steps -->
+<div class="space-y-8 md:space-y-10">
+
+<!-- Step 1 -->
+<div class="flex flex-col items-center">
+<h2 class="font-headline font-bold text-lg md:text-xl mb-2 text-[#4A148C]">Explore</h2>
+<p class="text-on-surface-variant leading-relaxed text-sm">
+Explore more than just modular design <br> ideas with our experts.
+</p>
+</div>
+
+<!-- Step 2 -->
+<div class="flex flex-col items-center">
+<h2 class="font-headline font-bold text-lg md:text-xl mb-2 text-[#4A148C]">Design</h2>
+<p class="text-on-surface-variant leading-relaxed text-sm">
+Complete the designs with painting, flooring <br> and other decor solutions.
+</p>
+</div>
+
+<!-- Step 3 -->
+<div class="flex flex-col items-center">
+<h2 class="font-headline font-bold text-lg md:text-xl mb-2 text-[#4A148C]">Move-in</h2>
+<p class="text-on-surface-variant leading-relaxed text-sm">
+Move in with ease, with our hassle-free civil work <br> and installation services.
+</p>
+</div>
+
+</div>
+
+</div>
+</div>
+</main>
+<!-- CTA Button -->
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+</body></html>
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#f2daff",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "primary-fixed": "#e1e0ff",
+                    "surface-tint": "#4f54b4",
+                    "inverse-primary": "#c0c1ff",
+                    "primary": "#04006b",
+                    "outline": "#767683",
+                    "on-surface-variant": "#454652",
+                    "tertiary-fixed-dim": "#75d5e2",
+                    "primary-container": "#1e1f83",
+                    "on-secondary-container": "#5d2388",
+                    "surface": "#f9f9f9",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#373a9b",
+                    "surface-container-lowest": "#ffffff",
+                    "outline-variant": "#c6c5d4",
+                    "on-secondary": "#ffffff",
+                    "surface-bright": "#f9f9f9",
+                    "on-secondary-fixed-variant": "#632a8e",
+                    "surface-variant": "#e2e2e2",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#00363c",
+                    "tertiary": "#001f23",
+                    "secondary-container": "#d195ff",
+                    "surface-container-low": "#f3f3f3",
+                    "on-tertiary-fixed": "#001f23",
+                    "surface-dim": "#dadada",
+                    "surface-container": "#eeeeee",
+                    "secondary-fixed-dim": "#e1b6ff",
+                    "surface-container-high": "#e8e8e8",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#92f1fe",
+                    "on-tertiary-container": "#40a5b2",
+                    "on-tertiary-fixed-variant": "#004f56",
+                    "on-background": "#1a1c1c",
+                    "secondary": "#7c44a8",
+                    "on-secondary-fixed": "#2e004d",
+                    "on-primary-container": "#8a8ef3",
+                    "on-surface": "#1a1c1c",
+                    "on-primary-fixed": "#04006d",
+                    "inverse-surface": "#2f3131",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f1f1f1",
+                    "background": "#f9f9f9"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface antialiased">
+
+<!-- Blogs Section -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+
+  <!-- Title -->
+  <div class="mb-8 sm:mb-12">
+    <h1 class="font-headline text-3xl sm:text-4xl font-extrabold tracking-tight text-on-surface">Blogs</h1>
+  </div>
+
+  <!-- Vertical Cards Container -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mb-12 sm:mb-16">
+
+    <!-- Card 1: Modern Interior -->
+    <article class="flex flex-col group">
+      <div class="aspect-[4/3] overflow-hidden rounded-xl mb-4 bg-surface-container">
+        <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="./images/blog-1.jpg" alt="">
+      </div>
+      <h3 class="font-headline text-lg sm:text-base font-bold text-on-surface mb-2">Modern Interior</h3>
+      <p class="text-on-surface-variant text-sm leading-relaxed">Exploring the intersection of minimalism and warmth in contemporary residential spaces.</p>
+    </article>
+
+    <!-- Card 2: Exterior Project -->
+    <article class="flex flex-col group">
+      <div class="aspect-[4/3] overflow-hidden rounded-xl mb-4 bg-surface-container">
+        <img alt="Exterior Project" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="./images/blog-2.jpg"/>
+      </div>
+      <h3 class="font-headline text-lg sm:text-base font-bold text-on-surface mb-2">Exterior Project</h3>
+      <p class="text-on-surface-variant text-sm leading-relaxed">A deep dive into sustainable building materials used in our latest coastal architectural feat.</p>
+    </article>
+
+    <!-- Card 3: Grey Beauty -->
+    <article class="flex flex-col group">
+      <div class="aspect-[4/3] overflow-hidden rounded-xl mb-4 bg-surface-container">
+        <img alt="Grey Beauty" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="./images/blog-3.jpg"/>
+      </div>
+      <h3 class="font-headline text-lg sm:text-base font-bold text-on-surface mb-2">Grey Beauty</h3>
+      <p class="text-on-surface-variant text-sm leading-relaxed">How monochromatic palettes can create depth and timeless elegance in urban apartments.</p>
+    </article>
+
+    <!-- Card 4: Plantation interior -->
+    <article class="flex flex-col group">
+      <div class="aspect-[4/3] overflow-hidden rounded-xl mb-4 bg-surface-container">
+        <img alt="Plantation interior" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" src="./images/blog-4.jpg"/>
+      </div>
+      <h3 class="font-headline text-lg sm:text-base font-bold text-on-surface mb-2">Plantation interior</h3>
+      <p class="text-on-surface-variant text-sm leading-relaxed">Incorporating biophilic design elements to bring the serenity of the outdoors inside.</p>
+    </article>
+
+  </div>
+
+  <!-- View All Button -->
+  <div class="flex justify-center">
+    <button class="bg-secondary text-on-secondary px-6 sm:px-8 py-2 sm:py-3 rounded-md font-headline font-semibold text-sm sm:text-base hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-secondary/10">
+      View all
+    </button>
+  </div>
+
+</main>
+
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Projects Section</title>
+<!-- BEGIN: Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- END: Tailwind CSS CDN -->
+<!-- BEGIN: Custom Typography Styles -->
+<style data-purpose="typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .project-heading {
+      color: #1a1a1a;
+      text-decoration: underline;
+      text-underline-offset: 8px;
+      text-decoration-thickness: 2px;
+    }
+
+    .project-description {
+      color: #4b5563;
+      line-height: 1.6;
+    }
+    
+    .view-all-btn {
+      background-color: #4c2d69; /* Dark Purple matching the image */
+      transition: background-color 0.2s ease;
+    }
+    
+    .view-all-btn:hover {
+      background-color: #3b2352;
+    }
+  </style>
+<!-- END: Custom Typography Styles -->
+</head>
+<body class="bg-white m-0 p-0 antialiased">
+
+<!-- BEGIN: Our Projects Section -->
+<main class="min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8 lg:p-16" data-purpose="main-container">
+
+  <section class="max-w-6xl w-full grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 md:gap-16 items-center" data-purpose="projects-grid">
+
+    <!-- BEGIN: Left Side Image -->
+    <div class="w-full flex justify-center" data-purpose="image-container">
+      <img 
+        alt="Modern interior kitchen and dining area" 
+        class="w-full h-auto object-cover shadow-sm max-w-[500px]" 
+        src="https://lh3.googleusercontent.com/aida/ADBb0ujiPU93KV2IJ-sfkhE1wkrt7WIyEc2Sz4PFOEN2-B3B8dEPLAmQaEV5sgfdvRD3c9DqJVDMjsCpkrzbLUgWpNgJ3FH-_c5PIYRXAHs6wc7Drqm9gIYkhNGAfT9kx6BR6jw4xCk4CN5D-JvhEHwysROeupuyDKm2WU8rqortdspdwoqxEBYoDti0TOsOPCSNJQVCMUfHIzlOW5Yc6rTdp5p-Dcqf1eaFSgJ18HCl7QNWDR8M-yhQDzBw_MNdPVvZPuvzwkVEW31Tsw"
+      />
+    </div>
+    <!-- END: Left Side Image -->
+
+    <!-- BEGIN: Right Side Content -->
+    <div class="flex flex-col items-center md:items-start text-center md:text-left space-y-6 px-4 sm:px-0" data-purpose="content-container">
+
+      <!-- Section Title -->
+      <h2 class="text-2xl sm:text-3xl md:text-4xl font-bold project-heading mb-4" data-purpose="section-title">
+        Our Projects
+      </h2>
+
+      <!-- Section Paragraph -->
+      <div class="project-description space-y-4 max-w-lg" data-purpose="section-text">
+        <p class="text-sm sm:text-base">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor rhoncus dolor purus non enim praesent elementum facilisis leo, vel fringilla est ullamcorper eget nulla
+        </p>
+        <p class="text-sm sm:text-base">
+          magna fringilla urna, porttitor rhoncus dolor purus non enim praesent elementum facilisis leo, vel fringilla est ullamcorper eget nulla
+        </p>
+      </div>
+
+      <!-- Call to Action Button -->
+      <div class="pt-4" data-purpose="button-container">
+        <a class="view-all-btn bg-[#4b2c64] hover:bg-[#3d2255] text-white px-8 sm:px-10 py-2 sm:py-3 text-sm sm:text-base font-medium inline-block min-w-[140px] text-center rounded-md transition-all" data-purpose="view-all-button" href="#">
+          View all
+        </a>
+      </div>
+
+    </div>
+    <!-- END: Right Side Content -->
+
+  </section>
+</main>
+<!-- END: Our Projects Section -->
+         
+                      
+                       
+                 
+                     
+   
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f6eff4",
+                        "surface-container-high": "#eee6eb",
+                        "primary-fixed-dim": "#dfb8f6",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#f3ecf1",
+                        "on-secondary-fixed": "#23172b",
+                        "on-primary-fixed-variant": "#59396e",
+                        "on-secondary": "#ffffff",
+                        "secondary": "#685970",
+                        "primary-container": "#4b2c60",
+                        "secondary-container": "#edd9f5",
+                        "surface-container-low": "#f9f1f7",
+                        "on-primary-fixed": "#2b0b40",
+                        "on-surface": "#1e1b1e",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#cec3cf",
+                        "inverse-primary": "#dfb8f6",
+                        "on-secondary-container": "#6d5d75",
+                        "tertiary-fixed-dim": "#cdca81",
+                        "on-background": "#1e1b1e",
+                        "secondary-fixed-dim": "#d3c0db",
+                        "primary": "#341549",
+                        "on-tertiary-container": "#434105",
+                        "inverse-surface": "#332f33",
+                        "on-tertiary-fixed": "#1e1d00",
+                        "surface": "#fff7fd",
+                        "tertiary": "#636123",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#bb95d1",
+                        "surface-bright": "#fff7fd",
+                        "surface-container-highest": "#e8e0e6",
+                        "surface-dim": "#dfd8dd",
+                        "on-surface-variant": "#4b444e",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#b1ae68",
+                        "tertiary-fixed": "#eae69a",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-tint": "#725188",
+                        "secondary-fixed": "#f0dcf8",
+                        "surface-variant": "#e8e0e6",
+                        "background": "#fff7fd",
+                        "outline": "#7d747f",
+                        "primary-fixed": "#f3daff",
+                        "on-secondary-fixed-variant": "#504158",
+                        "on-tertiary-fixed-variant": "#4b490d"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-white text-on-surface antialiased overflow-x-hidden">
+
+<main class="flex flex-col min-h-screen px-4 sm:px-6 md:px-8 lg:px-12 py-12 gap-16 max-w-7xl mx-auto">
+
+  <!-- Header -->
+  <header class="text-center space-y-4 max-w-md mx-auto px-2 sm:px-0">
+    <h1 class="font-headline font-extrabold text-2xl sm:text-3xl md:text-3xl lg:text-3xl text-primary tracking-tight">
+      Our Happy Customers
+    </h1>
+    <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed px-2 sm:px-0">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+    </p>
+  </header>
+
+  <!-- Customers Cards Section -->
+  <section class="flex flex-row overflow-x-auto lg:overflow-x-visible gap-4 sm:gap-6 md:gap-8 pb-8 px-2 lg:px-0 justify-start lg:justify-center items-stretch scrollbar-hide">
+
+    <!-- Card 1 -->
+    <div class="bg-surface-container-lowest p-4 sm:p-6 shadow-[0_8px_32px_rgba(43,11,64,0.06)] flex flex-col sm:flex-row items-center gap-4 sm:gap-6 min-w-[280px] sm:min-w-[320px] lg:w-1/3 flex-shrink-0">
+      <img class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-primary-container/10 flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNw8WrIgHX_HbhWMF1bPtMzxyx7WFU9DXh8-JsAowgoA59xTbe34oq7b0HCHN6YUP8YVhApg_BsM_ByfG22rcbKMqKFXEnFWjlVPMBwkXuOIZs5hVV6bX-VhRvHl1uuoxQZWV2hDI1WbhdxtEJpud05HyryFNROOxFx3Fd1gDgEuDmccmv1JXN701pImyOO8pfR1fiTIGQtFkoTjTz02aaeojRJumRgb4QQxi8RhxnbYKOoUo6MQU4YstSxXXYr9uwRIpRUXfo1-c" alt="Jeo Stanlee" />
+      <div class="text-left">
+        <h3 class="font-headline font-bold text-base sm:text-lg text-primary mb-1">Jeo Stanlee</h3>
+        <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="bg-surface-container-lowest p-4 sm:p-6 shadow-[0_8px_32px_rgba(43,11,64,0.06)] flex flex-col sm:flex-row items-center gap-4 sm:gap-6 min-w-[280px] sm:min-w-[320px] lg:w-1/3 flex-shrink-0">
+      <img class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-primary-container/10 flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn47eCqAP4n9TN5btDCzbEyAuXQWeSVdsKQXyvkJrGuqAnfZvBOJdffuabzPlQfDN5VczRHn519OWKAPqfEIdP3JI44TYhs1L_lQ-H0EzYKDiO_tiZlZgaSyZRXvf29Wg_H8K66_n_Ktae3CA7THj9akqnfELOa6IhnyXcejmJtFkWfBn1vWxL_UASkwyB4RRXxVqsRYDSE5BYp9Hwg36h_g7fYZh0aPMLeT6yBsi0LZ8MYChC4ifaoodTVl4TXOVMeHErB45M25c" alt="Jeo Stanlee" />
+      <div class="text-left">
+        <h3 class="font-headline font-bold text-base sm:text-lg text-primary mb-1">Jeo Stanlee</h3>
+        <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="bg-surface-container-lowest p-4 sm:p-6 shadow-[0_8px_32px_rgba(43,11,64,0.06)] flex flex-col sm:flex-row items-center gap-4 sm:gap-6 min-w-[280px] sm:min-w-[320px] lg:w-1/3 flex-shrink-0">
+      <img class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-primary-container/10 flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAcl_EthFM2mjTBhUAYuSdWHtDQPu2PAeNzMgngmqCwgn-9Kik8YevmLYt-vEsnIznJkqK6pmAbRGysDppDJqzC2Yx13_MPfZVvAiEV8tr8DdpvbeZl47068Cy4LaCubfudgtPtoI--m4ZJbnv9W5-jZywB4SHevGmvSASit4yXMBE2bC4JNUGl5IckWC0aSCFzZqTDrquRTpF8U7UqkU7Kt1uPTC5nUZBw5AaCopA5GcHPF3qcpn5bOS8i60Mh6moJIuJ8BsCNXo" alt="Jeo Stanlee" />
+      <div class="text-left">
+        <h3 class="font-headline font-bold text-base sm:text-lg text-primary mb-1">Jeo Stanlee</h3>
+        <p class="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="mt-8 mb-12 max-w-md mx-auto w-full px-2 sm:px-0">
+    <h2 class="font-headline font-extrabold text-xl sm:text-2xl text-primary mb-8 text-center">Let's talk about your Dream home</h2>
+    <form class="space-y-6 sm:space-y-8">
+      <div class="relative">
+        <input class="w-full bg-transparent border-t-0 border-x-0 border-b border-outline-variant/30 py-2 sm:py-3 px-2 sm:px-0 focus:ring-0 focus:border-primary-container placeholder:text-secondary/50 font-body text-on-surface transition-colors text-sm sm:text-base" id="name" placeholder="Name" type="text"/>
+      </div>
+      <div class="relative">
+        <input class="w-full bg-transparent border-t-0 border-x-0 border-b border-outline-variant/30 py-2 sm:py-3 px-2 sm:px-0 focus:ring-0 focus:border-primary-container placeholder:text-secondary/50 font-body text-on-surface transition-colors text-sm sm:text-base" id="contact" placeholder="Phone / Email" type="text"/>
+      </div>
+      <div class="pt-4 sm:pt-6 flex justify-center">
+        <button class="bg-primary-container text-white font-headline font-bold uppercase tracking-widest text-sm sm:text-base px-12 sm:px-16 py-3 sm:py-4 rounded-md shadow-lg active:scale-95 transition-transform" type="submit">
+          Send
+        </button>
+      </div>
+    </form>
+  </section>
+
+</main>
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#b1ae68",
+                    "surface": "#fff7fd",
+                    "on-primary-fixed": "#2b0b40",
+                    "inverse-surface": "#332f33",
+                    "on-secondary": "#ffffff",
+                    "primary": "#341549",
+                    "primary-fixed": "#f3daff",
+                    "on-background": "#1e1b1e",
+                    "background": "#fff7fd",
+                    "tertiary": "#636123",
+                    "secondary-fixed-dim": "#d3c0db",
+                    "on-surface-variant": "#4b444e",
+                    "surface-container-high": "#eee6eb",
+                    "secondary-fixed": "#f0dcf8",
+                    "primary-fixed-dim": "#dfb8f6",
+                    "inverse-primary": "#dfb8f6",
+                    "surface-bright": "#fff7fd",
+                    "surface-variant": "#e8e0e6",
+                    "secondary-container": "#edd9f5",
+                    "surface-container-highest": "#e8e0e6",
+                    "on-secondary-fixed-variant": "#504158",
+                    "on-error": "#ffffff",
+                    "on-surface": "#1e1b1e",
+                    "error": "#ba1a1a",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#59396e",
+                    "surface-tint": "#725188",
+                    "outline": "#7d747f",
+                    "tertiary-fixed": "#eae69a",
+                    "inverse-on-surface": "#f6eff4",
+                    "surface-container": "#f3ecf1",
+                    "surface-dim": "#dfd8dd",
+                    "on-tertiary-container": "#434105",
+                    "tertiary-fixed-dim": "#cdca81",
+                    "on-primary-container": "#bb95d1",
+                    "surface-container-low": "#f9f1f7",
+                    "on-secondary-fixed": "#23172b",
+                    "secondary": "#685970",
+                    "primary-container": "#4b2c60",
+                    "on-secondary-container": "#6d5d75",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#1e1d00",
+                    "on-tertiary-fixed-variant": "#4b490d",
+                    "error-container": "#ffdad6",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#cec3cf",
+                    "surface-container-lowest": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface">
+
+<footer class="w-full bg-[#fff7fd] dark:bg-[#1e1b1e] border-t border-opacity-15 border-[#685970]">
+
+  <!-- Main Footer Content -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-16 md:py-24 grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-16">
+
+    <!-- Brand and Description -->
+    <div class="md:col-span-2 space-y-8">
+      <div class="flex flex-col gap-4 sm:gap-6">
+        <span class="text-2xl sm:text-3xl font-black tracking-tighter text-[#341549] dark:text-[#f5eefa] font-headline uppercase">
+          LAND INTERIORS
+        </span>
+        <p class="text-xs sm:text-sm font-normal font-['Inter'] leading-relaxed text-[#685970] dark:text-[#cac4cf] max-w-full md:max-w-lg">
+          We introduce ourselves as LAND Interior and Architectural Design Consultancy - one of the best interior designers in Chennai. Chennai Luxury Interior and Architectural Design Consultancy has challenged the conventional way of interior designing and given new dimensions to the art of interior designing.
+        </p>
+      </div>
+
+      <!-- Social Media -->
+      <div class="flex flex-wrap gap-3 sm:gap-4 mt-4">
+        <a class="text-[#341549] dark:text-[#f5eefa] hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined text-xl">social_leaderboard</span></a>
+        <a class="text-[#341549] dark:text-[#f5eefa] hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined text-xl">link</span></a>
+        <a class="text-[#341549] dark:text-[#f5eefa] hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined text-xl">close</span></a>
+        <a class="text-[#341549] dark:text-[#f5eefa] hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined text-xl">smart_display</span></a>
+        <a class="text-[#341549] dark:text-[#f5eefa] hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined text-xl">camera_alt</span></a>
+      </div>
+    </div>
+
+    <!-- Links Column 1: WHAT WE DO -->
+    <div class="space-y-6">
+      <h4 class="text-xl sm:text-2xl font-bold font-['Manrope'] tracking-tight text-[#341549] dark:text-[#f5eefa]">WHAT WE DO</h4>
+      <ul class="space-y-3 sm:space-y-4">
+        <li><a class="text-sm sm:text-base font-normal font-['Inter'] text-[#685970] dark:text-[#cac4cf] hover:text-[#4B2C60] dark:hover:text-[#d0bcff] transition-colors duration-300" href="#">Interior Design</a></li>
+        <li><a class="text-sm sm:text-base font-normal font-['Inter'] text-[#685970] dark:text-[#cac4cf] hover:text-[#4B2C60] dark:hover:text-[#d0bcff] transition-colors duration-300" href="#">Kitchen</a></li>
+        <li><a class="text-sm sm:text-base font-normal font-['Inter'] text-[#685970] dark:text-[#cac4cf] hover:text-[#4B2C60] dark:hover:text-[#d0bcff] transition-colors duration-300" href="#">Ceiling</a></li>
+        <li><a class="text-sm sm:text-base font-normal font-['Inter'] text-[#685970] dark:text-[#cac4cf] hover:text-[#4B2C60] dark:hover:text-[#d0bcff] transition-colors duration-300" href="#">Bedroom</a></li>
+        <li><a class="text-sm sm:text-base font-normal font-['Inter'] text-[#685970] dark:text-[#cac4cf] hover:text-[#4B2C60] dark:hover:text-[#d0bcff] transition-colors duration-300" href="#">Smart Home</a></li>
+      </ul>
+    </div>
+
+    <!-- Links Column 2: Get in touch -->
+    <div class="space-y-6">
+      <h4 class="text-xl sm:text-2xl font-bold font-['Manrope'] tracking-tight text-[#341549] dark:text-[#f5eefa]">Get in touch</h4>
+      <div class="space-y-4">
+        <div class="flex flex-col">
+          <span class="text-xs sm:text-sm font-bold font-['Inter'] text-[#341549] dark:text-[#f5eefa] uppercase tracking-widest mb-1">Email</span>
+          <a class="text-sm sm:text-base font-normal font-['Inter'] text-[#685970] dark:text-[#cac4cf] hover:text-[#4B2C60] dark:hover:text-[#d0bcff] transition-colors duration-300" href="mailto:landinteriors@gmail.com">landinteriors@gmail.com</a>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xs sm:text-sm font-bold font-['Inter'] text-[#341549] dark:text-[#f5eefa] uppercase tracking-widest mb-1">Phone</span>
+          <a class="text-sm sm:text-base font-normal font-['Inter'] text-[#685970] dark:text-[#cac4cf] hover:text-[#4B2C60] dark:hover:text-[#d0bcff] transition-colors duration-300" href="tel:+919898765656">+91 98987 65656</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Secondary Bottom Navigation -->
+  <div class="w-full bg-[#f3ecf1] dark:bg-[#1e1b1e]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-8 flex flex-col sm:flex-row flex-wrap justify-center items-center gap-4 sm:gap-12 md:gap-24">
+      <a class="text-sm sm:text-base font-semibold font-['Inter'] text-[#4B2C60] dark:text-[#d0bcff] hover:opacity-70 transition-opacity" href="#">About</a>
+      <a class="text-sm sm:text-base font-normal font-['Inter'] text-[#685970] dark:text-[#cac4cf] hover:text-[#4B2C60] dark:hover:text-[#d0bcff] transition-colors duration-300" href="#">Projects</a>
+      <a class="text-sm sm:text-base font-normal font-['Inter'] text-[#685970] dark:text-[#cac4cf] hover:text-[#4B2C60] dark:hover:text-[#d0bcff] transition-colors duration-300" href="#">Studio</a>
+      <a class="text-sm sm:text-base font-normal font-['Inter'] text-[#685970] dark:text-[#cac4cf] hover:text-[#4B2C60] dark:hover:text-[#d0bcff] transition-colors duration-300" href="#">Blog</a>
+      <a class="text-sm sm:text-base font-normal font-['Inter'] text-[#685970] dark:text-[#cac4cf] hover:text-[#4B2C60] dark:hover:text-[#d0bcff] transition-colors duration-300" href="#">Contact</a>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="w-full py-6 sm:py-8 text-center bg-[#fff7fd] dark:bg-[#1e1b1e]">
+    <p class="text-[10px] sm:text-xs font-normal font-['Inter'] text-[#685970] dark:text-[#cac4cf] tracking-widest opacity-60">
+      © 2024 LAND INTERIORS. All rights reserved.
+    </p>
+  </div>
+
+</footer>
+</body></html>
+           
+ 
+
+
+ </body></html> 
